@@ -45,9 +45,11 @@ const logger = winston.createLogger({
   level: process.env.NODE_ENV === 'production' ? 'info' : 'debug',
   format: formats.file,
   transports: [
-    // Console transport for development
+    // Console transport for development (output to stderr to avoid MCP protocol pollution)
     new winston.transports.Console({
       format: formats.console,
+      stderrLevels: ['error', 'warn', 'info', 'debug'],
+      silent: process.env.MCP_STDIO_MODE === 'true', // Disable console logs in MCP mode
     }),
     // File transports with rotation
     fileRotateTransport,
